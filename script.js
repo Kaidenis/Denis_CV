@@ -1,0 +1,3 @@
+const langBtn=document.getElementById('langBtn');let currentLang='vi';
+langBtn.addEventListener('click',()=>{currentLang=currentLang==='vi'?'zh':'vi';document.documentElement.lang=currentLang==='vi'?'vi':'zh-CN';document.querySelectorAll('[data-vi][data-zh]').forEach(el=>{el.textContent=el.dataset[currentLang]});langBtn.textContent=currentLang==='vi'?'中文':'Tiếng Việt';});
+document.querySelectorAll('.tab').forEach(button=>button.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(tab=>tab.classList.toggle('active',tab===button));document.querySelectorAll('.tab-panel').forEach(panel=>panel.classList.toggle('active',panel.id===button.dataset.tab));window.scrollTo({top:document.querySelector('.tabs').offsetTop-18,behavior:'smooth'});}));
